@@ -15,6 +15,6 @@ summarization function and renders the result on the same page.
 ## Deploy to Vercel
 
 Import the repository with its root directory set to the repository root.
-Vercel uses `pyproject.toml` to load `backend.main:app` and `vercel.json` to
-include the template. Add `GROQ_API_KEY` to the Vercel environment variables,
-then redeploy.
+Vercel detects the root `main.py` entry point; `vercel.json` includes the
+template in the function bundle. Add `GROQ_API_KEY` to the Vercel environment
+variables, then redeploy.
