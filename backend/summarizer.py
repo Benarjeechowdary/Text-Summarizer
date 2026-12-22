@@ -1,6 +1,5 @@
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.prompts import PromptTemplate
-from langchain_classic.chains import LLMChain
 from langchain_groq import ChatGroq   # or use ChatGroq / Gemini
 from dotenv import load_dotenv
 
