@@ -38,4 +38,4 @@ scikit-learn
 torch
 
 langchain-groq
-langchain-text-splitter
+langchain-text-splitters
