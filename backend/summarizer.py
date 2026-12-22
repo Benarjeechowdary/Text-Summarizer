@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-llm =ChatGroq(model="llama-3.3-70b-versatile")
+llm =ChatGroq(model="openai/gpt-oss-120b")
 
 # 🧩 Step 2: Define Prompts
 
@@ -53,14 +53,14 @@ Final Summary:
 )
 
 # 🧩 Step 3: Create Chains
-map_chain = LLMChain(llm=llm, prompt=map_prompt)
-reduce_chain = LLMChain(llm=llm, prompt=reduce_prompt)
+map_chain = map_prompt | llm
+reduce_chain = reduce_prompt | llm
 
 # 🧩 Step 4: Function to summarize large text
 def summarize_large_text(text):
 
     if len(text)<1000:
-        return map_chain.invoke({"text": text})["text"]
+        return map_chain.invoke({"text": text}).content
     
     # 🔹 Split text into chunks
     splitter = RecursiveCharacterTextSplitter(
@@ -75,14 +75,15 @@ def summarize_large_text(text):
     # 🔹 Map Step: Summarize each chunk
     summaries = []
     for chunk in chunks:
-        summary = map_chain.run(chunk)
-        summaries.append(summary)
+        summary = map_chain.invoke({'text':chunk})
+        
+        summaries.append(summary.content)
 
     # 🔹 Reduce Step: Combine summaries
     combined_text = "\n".join(summaries)
-    final_summary = reduce_chain.run(combined_text)
+    final_summary = reduce_chain.invoke({'text':combined_text})
 
-    return final_summary
+    return final_summary.content
 
 
 # 🧪 Step 5: Test

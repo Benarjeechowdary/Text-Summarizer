@@ -1,5 +1,6 @@
 import os
 import secrets
+from pathlib import Path
 from typing import Annotated, Optional
 
 from fastapi import Depends, FastAPI, Form, Request, status
@@ -10,20 +11,21 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.middleware.sessions import SessionMiddleware
 
-import models
-from database import Base, engine, get_db
-from hashing import Hashing
-from summarizer import summarize_large_text
+from . import models
+from .database import Base, engine, get_db
+from .hashing import Hashing
+from .summarizer import summarize_large_text
 
 app = FastAPI()
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 app.add_middleware(
     SessionMiddleware,
     secret_key=os.getenv("SESSION_SECRET", secrets.token_hex(32)),
 )
 
-app.mount("/static", StaticFiles(directory="static"), name="static")
-templates = Jinja2Templates(directory="templates")
+app.mount("/static", StaticFiles(directory=PROJECT_ROOT / "static"), name="static")
+templates = Jinja2Templates(directory=PROJECT_ROOT / "templates")
 Base.metadata.create_all(bind=engine)
 
 
@@ -202,6 +204,10 @@ def summarize(
 
     result = summarize_large_text(text)
 
+    # Calculate word counts
+    original_word_count = len(text.split())
+    summary_word_count = len(result.split()) if result else 0
+
     return render_template(
         request,
         "summarizer.html",
@@ -209,4 +215,6 @@ def summarize(
         user=user,
         summary=result,
         text=text,
+        original_word_count=original_word_count,
+        summary_word_count=summary_word_count,
     )

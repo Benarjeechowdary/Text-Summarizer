@@ -69,6 +69,50 @@
       </div>
     </div>
 
+    {% if summary %}
+    <div class="row g-4 mt-2">
+      <div class="col-md-6">
+        <div class="card card-app p-3">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-2">
+              <div class="card-icon card-icon-indigo mb-0 flex-shrink-0" style="width:40px;height:40px;font-size:1rem;">
+                <i class="bi bi-text-paragraph"></i>
+              </div>
+              <div>
+                <p class="fw-semibold small mb-0">Original Text</p>
+                <p class="text-muted small mb-0">Words in input</p>
+              </div>
+            </div>
+            <div class="text-end">
+              <p class="h3 fw-bold mb-0 text-primary">{{ original_word_count }}</p>
+              <p class="small text-muted mb-0">words</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card card-app p-3">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-2">
+              <div class="card-icon card-icon-success mb-0 flex-shrink-0" style="width:40px;height:40px;font-size:1rem;">
+                <i class="bi bi-card-text"></i>
+              </div>
+              <div>
+                <p class="fw-semibold small mb-0">Summary</p>
+                <p class="text-muted small mb-0">Words in output</p>
+              </div>
+            </div>
+            <div class="text-end">
+              <p class="h3 fw-bold mb-0 text-success">{{ summary_word_count }}</p>
+              <p class="small text-muted mb-0">words</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    </div>
+
     <div class="row g-4 mt-2">
       <div class="col-md-4">
         <div class="card card-app p-3 d-flex flex-row align-items-center gap-3">

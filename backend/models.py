@@ -1,6 +1,6 @@
 from sqlalchemy.orm import mapped_column,relationship,Mapped
 from sqlalchemy import String,Integer,ForeignKey
-from database import Base
+from .database import Base
 
 class User(Base):
     __tablename__='user'
